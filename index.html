@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ottawa 311 Ward Response Tracker — Infinar Scientia</title>
+  <meta name="description" content="Which Ottawa wards get faster city service? Live analysis of 311 response times by ward using City of Ottawa open data." />
+  <meta property="og:title" content="Ottawa 311 Ward Response Tracker" />
+  <meta property="og:description" content="Transparent, ward-level breakdown of City of Ottawa service response times. Built on public open data." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark">IS</span>
+        <div>
+          <div class="brand-name">Infinar Scientia</div>
+          <div class="brand-sub">Ottawa civic intelligence</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#methodology">Methodology</a>
+        <a href="https://open.ottawa.ca" target="_blank" rel="noopener">Data source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="tag">Live open data analysis</div>
+        <h1>Ottawa 311<br>Ward Response Tracker</h1>
+        <p class="hero-desc">Which wards get faster city service? This tool pulls live 311 service request data from the City of Ottawa's open data portal and calculates average response times by ward — making service equity visible and measurable.</p>
+        <div class="hero-meta" id="heroMeta">Loading data from open.ottawa.ca…</div>
+      </div>
+    </section>
+
+    <section class="metrics-section">
+      <div class="container">
+        <div class="metrics-grid" id="metricsGrid">
+          <div class="metric-card skeleton"><div class="metric-label">—</div><div class="metric-value">—</div></div>
+          <div class="metric-card skeleton"><div class="metric-label">—</div><div class="metric-value">—</div></div>
+          <div class="metric-card skeleton"><div class="metric-label">—</div><div class="metric-value">—</div></div>
+          <div class="metric-card skeleton"><div class="metric-label">—</div><div class="metric-value">—</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chart-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Response time by ward</h2>
+          <div class="controls">
+            <select id="catFilter" aria-label="Filter by service type">
+              <option value="">All service types</option>
+            </select>
+            <select id="sortMode" aria-label="Sort wards by">
+              <option value="avg">Sort: response time</option>
+              <option value="volume">Sort: request volume</option>
+              <option value="ward">Sort: ward name</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span><span class="dot fast"></span>Fast (&lt; 3 days)</span>
+          <span><span class="dot mid"></span>Average (3–10 days)</span>
+          <span><span class="dot slow"></span>Slow (&gt; 10 days)</span>
+          <span><span class="dot none"></span>No resolved data</span>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="wardChart" role="img" aria-label="Horizontal bar chart of average 311 response days per Ottawa ward"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="table-section">
+      <div class="container">
+        <h2>Ward breakdown</h2>
+        <div class="table-wrap">
+          <table id="wardTable" aria-label="Ward response time breakdown">
+            <thead>
+              <tr>
+                <th>Ward</th>
+                <th>Avg. response</th>
+                <th>Requests</th>
+                <th>Rating</th>
+              </tr>
+            </thead>
+            <tbody id="wardTableBody">
+              <tr><td colspan="4" class="loading-row">Loading data…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="methodology" id="methodology">
+      <div class="container">
+        <h2>Methodology</h2>
+        <div class="method-grid">
+          <div class="method-card">
+            <div class="method-num">01</div>
+            <h3>Data source</h3>
+            <p>All data is pulled directly from the City of Ottawa's Open Data portal via the 311 Service Requests dataset. No modifications are made to the raw data. Requests from 2024 onward are included.</p>
+          </div>
+          <div class="method-card">
+            <div class="method-num">02</div>
+            <h3>Calculation</h3>
+            <p>Average response time is calculated as the mean number of days between <em>Opened Date</em> and <em>Closed Date</em> for resolved requests per ward. Requests without a closed date are counted in volume but excluded from the average.</p>
+          </div>
+          <div class="method-card">
+            <div class="method-num">03</div>
+            <h3>Limitations</h3>
+            <p>Response time varies by request type — comparing wards requires filtering to similar service categories. High-volume wards may have different request mixes than low-volume wards. This tool is a starting point, not a final verdict.</p>
+          </div>
+          <div class="method-card">
+            <div class="method-num">04</div>
+            <h3>Open source</h3>
+            <p>This tool is fully open source and built on public data licensed under the Open Government Licence – City of Ottawa. Source code available on GitHub. Suggestions and corrections welcome.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Infinar Scientia</strong> — civic data tools for Ottawa
+      </div>
+      <div class="footer-links">
+        <a href="https://open.ottawa.ca" target="_blank" rel="noopener">open.ottawa.ca</a>
+        <span>·</span>
+        <a href="https://ottawa.ca/en/city-hall/open-transparent-and-accountable-government/open-data" target="_blank" rel="noopener">Open Data licence</a>
+        <span>·</span>
+        <span id="footerDate"></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
