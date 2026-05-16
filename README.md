@@ -4,7 +4,7 @@
 
 A live, open-source dashboard that visualizes City of Ottawa 311 service request response times by ward — making service equity visible and measurable using public open data.
 
-🔗 **Live site:** `https://YOUR-USERNAME.github.io/ottawa-311-tracker`
+🔗 **Live site:** `https://infinarscientia-cloud.github.io/ottawa-311-tracker/`
 
 ---
 
